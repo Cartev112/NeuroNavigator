@@ -1,0 +1,8 @@
+defaults:
+  - model: lumamba_mixed_300
+  - _self_
+
+seed: 42
+storage_root: D:/NeuroNavigator
+artifact_root: D:/NeuroNavigator/artifacts
+upstream_root: third_party/BioFoundation

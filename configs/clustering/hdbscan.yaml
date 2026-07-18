@@ -1,0 +1,6 @@
+min_cluster_size: 20
+min_samples: 10
+metric: euclidean
+cluster_selection_method: eom
+laplace_alpha: 1.0
+seed: 42

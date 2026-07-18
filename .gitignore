@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.py[cod]
+*.egg-info/
+.env
+
+# Licensed model weights and generated research artifacts are never committed.
+artifacts/checkpoints/
+artifacts/manifests/
+artifacts/processed/
+artifacts/embeddings/
+artifacts/indexes/
+artifacts/reports/
+artifacts/logs/
+

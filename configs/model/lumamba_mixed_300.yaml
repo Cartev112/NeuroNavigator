@@ -1,0 +1,19 @@
+name: lumamba_mixed_300
+checkpoint_filename: LuMamba_LeJEPA_reconstruction_300slices.safetensors
+checkpoint_sha256: 352451401ca7dd31dbdef853be2aff993fdb68d4e365fe116a9512ad0fd04c44
+checkpoint_repo: PulpBio/LuMamba
+checkpoint_revision: fd3da57e346d4930b8cec5629ebeb14512b0d809
+upstream_commit: 68bd7cc1f07239159d7b2406fdc5ad01423a45c0
+architecture:
+  patch_size: 40
+  num_queries: 6
+  embed_dim: 64
+  num_heads: 2
+  mlp_ratio: 4.0
+  drop_path: 0.0
+  exp: 2
+  num_blocks: 2
+  bidirectional: true
+  bidirectional_strategy: add
+  num_classes: 0
+

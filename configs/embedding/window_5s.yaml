@@ -1,0 +1,11 @@
+sampling_rate: 256
+window_samples: 1280
+window_seconds: 5.0
+stride_samples: 320
+stride_seconds: 1.25
+patch_samples: 40
+patch_seconds: 0.15625
+patches_per_window: 32
+batch_size: 16
+layers: [final]
+

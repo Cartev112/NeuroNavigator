@@ -1,0 +1,30 @@
+dataset: chbmit
+version: 1.0.0
+base_url: https://physionet.org/files/chbmit/1.0.0
+raw_root: D:/NeuroNavigator/data/raw/chbmit/1.0.0
+manifest_root: D:/NeuroNavigator/artifacts/manifests/chbmit
+processed_root: D:/NeuroNavigator/artifacts/processed/chbmit
+sampling_rate: 256
+bandpass_hz: [0.1, 75.0]
+notch_hz: 60.0
+window_samples: 1280
+window_seconds: 5.0
+stride_samples: 320
+stride_seconds: 1.25
+patch_samples: 40
+patches_per_window: 32
+min_channels: 8
+quality:
+  flat_peak_to_peak_uv: 1.0
+  clipped_amplitude_uv: 500.0
+  max_flat_channel_fraction: 0.5
+  high_frequency_cutoff_hz: 40.0
+
+# chb01 and chb21 are grouped as one underlying person and never cross splits.
+# Lists are case-directory identifiers; train contains 14 independent people.
+split:
+  train: [chb01, chb02, chb03, chb04, chb05, chb06, chb07, chb08, chb09, chb10, chb11, chb12, chb13, chb14, chb21]
+  validation: [chb15, chb16, chb17, chb18]
+  test: [chb19, chb20, chb22, chb23, chb24]
+subject_aliases:
+  chb21: chb01

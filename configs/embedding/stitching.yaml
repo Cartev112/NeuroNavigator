@@ -1,0 +1,5 @@
+weighting: sqrt_hann
+minimum_weight: 0.1
+storage_dtype: float16
+chunk_patches: 2048
+

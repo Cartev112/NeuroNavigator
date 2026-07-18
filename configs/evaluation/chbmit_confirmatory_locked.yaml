@@ -1,0 +1,95 @@
+status: locked_before_confirmatory_processing
+locked_at: 2026-07-17
+confirmatory_data_processed: false
+provenance:
+  git_commit: null
+  git_state_note: repository_had_no_commits_at_lock
+  source_snapshot: D:/NeuroNavigator/artifacts/provenance/preconfirmatory_lock_2026-07-17/neuronavigator_source_snapshot.zip
+  source_snapshot_sha256: 493ff9cecac9629a7acaddbd6b28940575a723284f964f7d5b3ee14eb3237a65
+  source_snapshot_bytes: 622145
+
+cohorts:
+  development_subjects: [chb01, chb02, chb03, chb15, chb16, chb19, chb20]
+  confirmatory_subjects: [chb04, chb06, chb07, chb11, chb12, chb13, chb22]
+  confirmatory_selection_config: configs/data/chbmit_confirmatory_frozen.yaml
+  source_snapshot_sha256: 4a57664f783d1f2007262753fa1f88daffdbb265bfdb5b468dc418f62e82af95
+
+representation:
+  model: frozen_lumamba_mixed_300
+  fixed_window_primary_seconds: 10
+  fixed_window_secondary_seconds: 30
+  window_stride_fraction: 0.5
+  pooling: temporal_pyramid_1_2_4
+  reduction:
+    scaler: standard_scaler
+    pca_dimensions: 128
+    pca_solver: randomized
+    fit_scope: development_training_split_only
+    random_state: 42
+  vector_normalization: l2
+
+query_and_gallery:
+  evaluation_unit: annotated_seizure
+  query_mapping: fixed_grid_window_with_maximum_ictal_overlap_earliest_tie
+  gallery: all_fixed_grid_windows
+  same_subject_excluded: true
+  duration_filter: null
+  note: annotations_map_events_to_query_windows_for_evaluation_only
+
+relevance:
+  primary_gain: union_ictal_seconds_divided_by_window_duration
+  primary_metric: graded_ndcg_at_20
+  compatibility_relevance: any_ictal_overlap
+  compatibility_metric: ap_at_20
+
+retrieval:
+  primary:
+    method: exact_inner_product_vector
+  secondary:
+    method: soft_dtw_rerank
+    candidate_count: 100
+    alpha: 0.5
+    gamma: 1.0
+    may_rescue_primary_failure: false
+
+oracle_controls:
+  controls_per_seizure: 3
+  equal_duration: true
+  seizure_guard_seconds_before: 300
+  seizure_guard_seconds_after: 300
+  controls_distinct_but_may_overlap_within_seizure: true
+  fixed_seeds: [7, 23, 101, 2026]
+  evaluation_weighting: equal_per_seizure
+  primary_domain: same_recording_distant_interictal
+  sensitivity_domains:
+    - other_seizure_recording_same_subject
+    - clean_background_same_subject
+  report_domains_separately: true
+  primary_method: vector_only
+
+statistics:
+  unit: subject
+  bootstrap_resamples: 20000
+  bootstrap_seed: 42
+  confidence: 0.95
+
+confirmatory_decision:
+  evaluated_subjects: confirmatory_only
+  required_positive_subjects: 5
+  total_subjects: 7
+  subject_median_lift_must_exceed: 0.0
+  bootstrap_lower_bound_must_exceed: 0.0
+  oracle_ap20_lift_minimum: 0.10
+  fixed_window_any_overlap_ap20_lift_minimum: 0.015
+  vector_primary_must_pass: true
+  secondary_soft_dtw_may_rescue_primary_failure: false
+  post_result_parameter_changes_allowed: false
+
+retired_from_confirmatory_primary:
+  - pelt_discovered_episodes
+  - l2_position_segmentation
+  - l2_normalized_derivative_segmentation
+  - 60_second_fixed_windows
+  - 120_second_fixed_windows
+  - clustering
+  - transition_graph

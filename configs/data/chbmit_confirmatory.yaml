@@ -1,0 +1,67 @@
+dataset: chbmit_confirmatory
+version: 1.0.0
+base_url: https://physionet.org/files/chbmit/1.0.0
+raw_root: D:/NeuroNavigator/data/raw/chbmit/1.0.0
+manifest_root: D:/NeuroNavigator/artifacts/manifests/chbmit_confirmatory
+processed_root: D:/NeuroNavigator/artifacts/processed/chbmit_confirmatory
+sampling_rate: 256
+bandpass_hz: [0.1, 75.0]
+notch_hz: 60.0
+window_samples: 1280
+window_seconds: 5.0
+stride_samples: 320
+stride_seconds: 1.25
+patch_samples: 40
+patches_per_window: 32
+min_channels: 8
+split:
+  confirmatory: [chb04, chb06, chb07, chb11, chb12, chb13, chb22]
+subject_aliases: {}
+recordings:
+  - chb04/chb04_05.edf
+  - chb04/chb04_08.edf
+  - chb04/chb04_28.edf
+  - chb04/chb04_01.edf
+  - chb06/chb06_01.edf
+  - chb06/chb06_04.edf
+  - chb06/chb06_09.edf
+  - chb06/chb06_10.edf
+  - chb06/chb06_13.edf
+  - chb06/chb06_18.edf
+  - chb06/chb06_24.edf
+  - chb06/chb06_02.edf
+  - chb07/chb07_12.edf
+  - chb07/chb07_13.edf
+  - chb07/chb07_19.edf
+  - chb07/chb07_01.edf
+  - chb11/chb11_82.edf
+  - chb11/chb11_92.edf
+  - chb11/chb11_99.edf
+  - chb11/chb11_01.edf
+  - chb12/chb12_06.edf
+  - chb12/chb12_08.edf
+  - chb12/chb12_09.edf
+  - chb12/chb12_10.edf
+  - chb12/chb12_11.edf
+  - chb12/chb12_23.edf
+  - chb12/chb12_27.edf
+  - chb12/chb12_28.edf
+  - chb12/chb12_29.edf
+  - chb12/chb12_33.edf
+  - chb12/chb12_36.edf
+  - chb12/chb12_38.edf
+  - chb12/chb12_42.edf
+  - chb12/chb12_19.edf
+  - chb13/chb13_19.edf
+  - chb13/chb13_21.edf
+  - chb13/chb13_40.edf
+  - chb13/chb13_55.edf
+  - chb13/chb13_58.edf
+  - chb13/chb13_59.edf
+  - chb13/chb13_60.edf
+  - chb13/chb13_62.edf
+  - chb13/chb13_02.edf
+  - chb22/chb22_20.edf
+  - chb22/chb22_25.edf
+  - chb22/chb22_38.edf
+  - chb22/chb22_01.edf

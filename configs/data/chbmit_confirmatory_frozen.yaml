@@ -1,0 +1,67 @@
+dataset: chbmit
+version: 1.0.0
+cohort_name: confirmatory_7_frozen_2026-07-17
+status: frozen_not_downloaded
+frozen_at: 2026-07-17
+provenance:
+  git_commit: null
+  git_state_note: repository_had_no_commits_at_freeze
+  source_snapshot: D:/NeuroNavigator/artifacts/provenance/confirmatory_freeze_2026-07-17/neuronavigator_source_snapshot.zip
+  source_snapshot_sha256: 4a57664f783d1f2007262753fa1f88daffdbb265bfdb5b468dc418f62e82af95
+  source_snapshot_bytes: 548002
+
+# This cohort was fixed before any EDF, embedding, segmentation, retrieval, or
+# outcome artifact was generated for these subjects. Do not replace subjects
+# based on later pipeline behavior.
+development_subjects: [chb01, chb02, chb03, chb15, chb16, chb19, chb20]
+excluded_aliases: [chb21]
+confirmatory_subjects: [chb04, chb06, chb07, chb11, chb12, chb13, chb22]
+
+selection:
+  source: public_chbmit_subject_summary_text_only
+  metadata_root: D:/NeuroNavigator/data/metadata/chbmit/1.0.0
+  algorithm: standardized_pre_outcome_metadata_kmeans_medoid
+  random_state: 42
+  n_init: 50
+  n_clusters: 7
+  tie_break: lexicographic_subject_id
+  features:
+    - seizure_count
+    - seizure_recording_count
+    - median_seizure_seconds
+    - seizure_duration_iqr_seconds
+    - recording_count
+    - max_channel_index
+    - channel_change_sections
+
+selected_metadata:
+  chb04:
+    stratum: 1
+    summary_sha256: 5b4d79d2b50bb5dd4e9eb947d50bb797c3e066471d1bbc2a0f66dac1564a007d
+  chb06:
+    stratum: 0
+    summary_sha256: 87ec0c8cb06d61154634bbcf900f2e525e83778ea9bc4e7a2b3143e27bbfe019
+  chb07:
+    stratum: 4
+    summary_sha256: 9a6136f392dc7c53fc1da6ed03aa7a096e6b836801f34eef91a0c963313179e2
+  chb11:
+    stratum: 3
+    summary_sha256: 364cda908c4bafa6a41128afcd8283110fe00d147c5ce220c1edd228339e5739
+  chb12:
+    stratum: 2
+    summary_sha256: 92666e980cf2e72e9c43e4e8ef402183fbb823c25bd2dc5dfdd795cea5bc9124
+  chb13:
+    stratum: 5
+    summary_sha256: 0ba2fec8080ed8954691b50c5a547c3cc1b1dcfd2d69f1781daccbc51b6afc4d
+  chb22:
+    stratum: 6
+    summary_sha256: b4e91ab5c493c749eaa29acdc10956c3dbec108245b1cff8e22e38fd54b7408b
+
+confirmatory_gate:
+  evaluation_unit: subject
+  bootstrap_unit: subject
+  required_positive_subjects: 5
+  total_subjects: 7
+  ci_lower_bound_must_exceed: 0.0
+  oracle_ap20_lift_minimum: 0.10
+  discovered_ap20_lift_minimum: 0.015

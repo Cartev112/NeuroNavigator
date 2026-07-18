@@ -1,0 +1,56 @@
+cohort: chbmit_gate
+status: development_only_predeclared
+confirmatory_cohort_access: prohibited
+
+fixed_windows:
+  durations_seconds: [10, 30, 60, 120]
+  stride_fraction: 0.5
+  primary_metric: graded_ndcg_at_20
+  graded_relevance: ictal_seconds_divided_by_window_duration
+
+supervised_upper_bound:
+  validation: leave_one_subject_out
+  targets: ictal_patch_state
+  feature_variants: [latent_position, latent_derivative, position_plus_derivative]
+  estimator: linear_sgd_logistic
+  background_to_ictal_training_ratio: 10
+  primary_metric: patch_average_precision
+  secondary_metrics:
+    - patch_roc_auc
+    - event_recall_at_1pct_patch_false_positive_rate
+  interpretation: diagnostic_upper_bound_not_candidate_unsupervised_method
+
+unsupervised_comparison:
+  selection_metric: subject_macro_boundary_f1_at_10s
+  tie_breaker: median_seizure_episode_purity
+  retrieval_metrics_used_for_selection: false
+  candidates:
+    - name: rbf_position_baseline
+      cost: rbf
+      signal: latent_pca
+      smoothing_seconds: 0.5
+      penalty_multiplier: 4.0
+      minimum_segment_seconds: 2.0
+    - name: rbf_position_conservative
+      cost: rbf
+      signal: latent_pca
+      jump_patches: 4
+      smoothing_seconds: 1.0
+      penalty_multiplier: 8.0
+      minimum_segment_seconds: 5.0
+    - name: l2_position
+      cost: l2
+      signal: latent_pca
+      jump_patches: 4
+      penalty_normalization: median_squared_distance_to_coordinate_median
+      smoothing_seconds: 0.5
+      penalty_multiplier: 4.0
+      minimum_segment_seconds: 2.0
+    - name: l2_normalized_derivative
+      cost: l2
+      signal: normalized_latent_derivative
+      jump_patches: 4
+      penalty_normalization: median_squared_distance_to_coordinate_median
+      smoothing_seconds: 0.5
+      penalty_multiplier: 4.0
+      minimum_segment_seconds: 2.0

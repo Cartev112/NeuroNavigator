@@ -1,0 +1,13 @@
+pooling: temporal_pyramid
+pyramid_bins: [1, 2, 4]
+index_dimensions: 128
+sequence_dimensions: 32
+maximum_sequence_points: 128
+candidate_count: 100
+alpha: 0.5
+soft_dtw_gamma: 1.0
+exclude_same_subject: true
+minimum_quality_score: 0.0
+minimum_duration_ratio: 0.25
+maximum_duration_ratio: 4.0
+

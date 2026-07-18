@@ -1,0 +1,19 @@
+canonical_seed: 42
+robustness_seeds: [7, 23, 101, 2026]
+checkpoints:
+  - LuMamba_ReconstructionOnly.safetensors
+  - LuMamba_LeJEPAOnly_128slices.safetensors
+  - LuMamba_LeJEPA_reconstruction_128slices.safetensors
+  - LuMamba_LeJEPA_reconstruction_300slices.safetensors
+layers: [pre_mamba, block_1, final, mean_block_1_final, query_pooled]
+pooling: [mean, statistical, temporal_pyramid, soft_dtw_only, vector_plus_soft_dtw]
+retrieval_alpha: [0.25, 0.5, 0.75, 1.0]
+soft_dtw_gamma: [0.1, 1.0, 10.0]
+channel_robustness:
+  dropout_fraction: [0.1, 0.25, 0.5]
+  named_region_removal: [temporal, frontal]
+  interventions: [permutation, gaussian_noise, amplitude_scaling, single_derivation_polarity]
+bootstrap_resamples: 2000
+confidence_level: 0.95
+external_dataset: siena
+external_dataset_tuning_permitted: false

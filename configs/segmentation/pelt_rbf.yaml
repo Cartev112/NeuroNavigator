@@ -1,0 +1,13 @@
+algorithm: pelt
+cost: rbf
+sigma_seconds: 0.5
+context_seconds: 5.0
+min_segment_seconds: 2.0
+minimum_boundary_separation_seconds: 2.0
+maximum_episode_seconds: 300.0
+jump: 1
+penalty_multiplier: 4.0
+analysis_block_seconds: 1800.0
+analysis_overlap_seconds: 120.0
+merge_boundary_seconds: 2.0
+

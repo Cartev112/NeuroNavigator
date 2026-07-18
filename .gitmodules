@@ -1,0 +1,3 @@
+[submodule "third_party/BioFoundation"]
+	path = third_party/BioFoundation
+	url = https://github.com/pulp-bio/BioFoundation.git
